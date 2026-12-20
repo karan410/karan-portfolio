@@ -629,24 +629,27 @@
       position: relative;
       background: linear-gradient(180deg, #e5e6eb 0%, #d8dae2 100%);
       overflow: hidden;
+      height: 100vh;
+      height: 100svh;
     }
-    @media (min-width: 768px) { #desktop { height: 100vh; } }
     .desktop-track {
       display: flex;
-      flex-direction: column-reverse;
-      width: 100%;
-    }
-    @media (min-width: 768px) {
-      .desktop-track { flex-direction: row; width: max-content; height: 100%; }
+      flex-direction: row;
+      width: 200%;
+      height: 100%;
+      will-change: transform;
     }
     .desktop-panel {
-      width: 100%;
-      padding: 86px 24px 54px;
+      width: 50%;
+      flex: 0 0 50%;
+      height: 100%;
+      overflow: hidden;
+      padding: 96px 12px 20px;
       display: flex; align-items: center; justify-content: center;
       position: relative;
     }
     @media (min-width: 768px) {
-      .desktop-panel { width: 100vw; height: 100vh; flex-shrink: 0; padding: 72px 44px 36px; }
+      .desktop-panel { padding: 72px 44px 36px; }
     }
     .mode-caption {
       position: absolute;
@@ -661,12 +664,12 @@
     }
     @media (max-width: 767px) {
       .mode-caption {
-        top: 66px;
+        top: 64px;
         white-space: normal;
         width: calc(100% - 32px);
         font-size: 10px;
         letter-spacing: 0.14em;
-        line-height: 1.4;
+        line-height: 1.3;
       }
     }
     .os-spread {
@@ -678,8 +681,12 @@
       align-items: center;
       gap: 24px;
     }
-    @media (max-width: 900px) {
-      .os-spread { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .os-left-wins { display: flex; flex-direction: column; gap: 18px; align-items: center; }
+    .os-right-widgets { display: flex; flex-direction: column; align-items: center; }
+    .os-dock-bar { display: flex; flex-direction: column; align-items: center; }
+    @media (max-width: 900px) and (min-width: 768px) {
+      .os-spread { gap: 14px; }
+      .os-subject img.cutout { height: clamp(220px, 42svh, 360px); }
     }
     .mini-window {
       background: #fff;
@@ -768,6 +775,57 @@
       width: 28px; height: 28px; border-radius: 7px;
       display: inline-flex; align-items: center; justify-content: center;
     }
+    @media (max-width: 767px) {
+      .os-spread {
+        grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+        grid-template-areas:
+          "wins wins"
+          "subj widgets"
+          "bar bar";
+        gap: 12px 6px;
+        align-items: center;
+        justify-items: center;
+        max-width: 100%;
+        width: 100%;
+      }
+      .os-left-wins {
+        grid-area: wins;
+        flex-direction: row;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+      }
+      .os-left-wins .mini-window { flex: 1; min-width: 0; max-width: 168px; padding: 6px; border-radius: 12px; }
+      .os-left-wins .mini-win-dots { margin-bottom: 5px; }
+      .os-left-wins .mini-win-dots span { width: 6px; height: 6px; }
+      .os-left-wins .mini-win-label { font-size: 9px; margin-top: 4px; }
+      .os-subject { display: contents; }
+      .os-subject img.cutout {
+        grid-area: subj;
+        height: clamp(190px, 34svh, 280px);
+        max-width: 100%;
+        object-fit: contain;
+        justify-self: center;
+      }
+      .os-dock-bar {
+        grid-area: bar;
+        gap: 9px;
+        width: 100%;
+        min-width: 0;
+      }
+      .os-dock-bar .design-toolbar { margin-top: 0; padding: 6px 12px; gap: 10px; font-size: 12.5px; }
+      .os-dock-bar .design-toolbar .active-t { width: 24px; height: 24px; }
+      .os-dock-bar .macos-dock { margin-top: 0 !important; padding: 8px 14px; gap: 11px; border-radius: 22px; }
+      .os-dock-bar .dock-icon { width: 38px; height: 38px; }
+      .os-right-widgets { grid-area: widgets; gap: 10px; width: 100%; min-width: 0; }
+      .focus-widget { padding: 10px 11px; border-radius: 16px; max-width: 184px; transform: rotate(2deg); }
+      .focus-row { padding: 6px 8px; font-size: 9.5px; gap: 6px; margin-top: 5px; border-radius: 9px; }
+      .app-stack { gap: 10px; margin-top: 2px; }
+      .app-tile { width: 54px; height: 54px; border-radius: 14px; font-size: 9px; }
+      .app-tile svg { width: 20px; height: 20px; }
+      .notif-badge { font-size: 8.5px; padding: 1px 5px; top: -5px; right: -5px; }
+    }
 
     /* Spread B: All 10 Skills + 5 Capabilities */
     .toolkit-wrap {
@@ -799,7 +857,14 @@
       box-shadow: 0 10px 20px rgba(15,19,26,0.08);
       display: inline-flex; align-items: center; gap: 8px;
     }
-    .skill-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .skill-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    @media (max-width: 767px) {
+      .toolkit-wrap { gap: 14px; }
+      .toolkit-head { font-size: clamp(2rem, 10vw, 2.8rem); }
+      .cap-row, .skills-cloud { gap: 7px; }
+      .cap-chip { padding: 6px 12px; font-size: 11px; }
+      .skill-item { padding: 6px 10px; font-size: 11px; border-radius: 12px; }
+    }
 
     /* ==============================================================
        SECTION 4: TIMELINE — DARK UPWARD CLIMB (↑, about.senbuzy.com)
@@ -809,41 +874,45 @@
       background: var(--stage-dark);
       color: #f4eee6;
       overflow: hidden;
+      height: 100vh;
+      height: 100svh;
     }
-    @media (min-width: 768px) { #journey { height: 100vh; } }
     .journey-cue {
-      position: relative;
+      position: absolute;
+      top: 0; left: 0; right: 0;
       z-index: 10;
       display: flex; justify-content: space-between; align-items: center;
-      padding: 78px 28px 0;
+      padding: 66px 20px 46px;
+      background: linear-gradient(180deg, #0f131a 0%, #0f131a 78%, rgba(15,19,26,0) 100%);
       font-family: var(--font-script);
-      font-size: 18px;
+      font-size: 15px;
       color: var(--peach);
+      pointer-events: none;
     }
     @media (min-width: 768px) {
-      .journey-cue { position: absolute; top: 68px; left: 32px; right: 32px; padding: 0; }
+      .journey-cue { padding: 68px 32px 32px; font-size: 18px; }
     }
     .journey-spine {
-      display: none;
+      display: block;
+      position: absolute; left: 20px; top: 0; bottom: 0;
+      width: 1px; background: rgba(232,184,138,0.28);
     }
     @media (min-width: 768px) {
-      .journey-spine {
-        display: block;
-        position: absolute; left: 50%; top: 0; bottom: 0;
-        width: 1px; background: rgba(232,184,138,0.28);
-        transform: translateX(-50%);
-      }
+      .journey-spine { left: 50%; transform: translateX(-50%); }
     }
     .journey-shaft {
       max-width: 980px; margin: 0 auto;
-      padding: 20px 24px 64px;
-      display: flex; flex-direction: column-reverse; gap: 44px;
+      padding: 122px 20px 80px 38px;
+      display: flex; flex-direction: column; gap: 0;
+      will-change: transform;
     }
     @media (min-width: 768px) {
-      .journey-shaft { flex-direction: column; padding: 110px 32px 72px; gap: 0; }
+      .journey-shaft { padding: 110px 32px 72px; }
     }
     .milestone {
-      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center;
+      min-height: 76svh;
+      display: grid; grid-template-columns: 1fr; gap: 14px;
+      align-items: center; align-content: center;
     }
     @media (min-width: 768px) {
       .milestone { min-height: 76vh; grid-template-columns: 1fr 1fr; gap: 64px; }
@@ -889,6 +958,15 @@
     }
     .ms-badge-big { font-family: var(--font-goofy); font-size: 32px; line-height: 1; color: #fff; }
     .ms-badge-sub { font-family: var(--font-script); font-size: 15px; color: var(--peach); margin-top: 6px; }
+    @media (max-width: 767px) {
+      .ms-title { font-size: clamp(1.65rem, 7vw, 2.2rem); }
+      .ms-org { font-size: 13px; margin: 4px 0 10px; }
+      .ms-bullets { gap: 6px; }
+      .ms-bullets li { font-size: 12.5px; line-height: 1.4; }
+      .ms-badge-card { padding: 12px 18px; border-radius: 18px; flex-direction: row; gap: 12px; max-width: none; }
+      .ms-badge-big { font-size: 22px; }
+      .ms-badge-sub { font-size: 13px; margin-top: 0; }
+    }
 
     /* ==============================================================
        SECTION 5: WORKS GALLERY — STICKY HORIZONTAL (←, about.senbuzy.com)
@@ -898,57 +976,66 @@
       background: var(--stage-works);
       color: #f4eee6;
       overflow: hidden;
-    }
-    @media (min-width: 768px) { #works { height: 100vh; display: flex; flex-direction: column; justify-content: center; } }
-    .works-track {
+      height: 100vh;
+      height: 100svh;
       display: flex;
       flex-direction: column;
-      gap: 44px;
-      padding: 88px 24px 64px;
+      justify-content: center;
+    }
+    .works-track {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0;
+      width: max-content;
+      padding: 66px 24px 56px;
+      height: calc(100svh - 42px);
+      will-change: transform;
     }
     @media (min-width: 768px) {
       .works-track {
-        flex-direction: row;
-        align-items: center;
-        gap: 0;
-        width: max-content;
         padding: 68px 60px 64px;
         height: calc(100vh - 54px);
       }
     }
     .wk-col {
-      display: flex; flex-direction: column; gap: 18px;
+      display: flex; flex-direction: column; gap: 16px;
+      height: 100%;
+      justify-content: center;
+      padding: 0 26px;
+      border-right: 1px solid rgba(255,255,255,0.12);
+      flex-shrink: 0;
     }
     @media (min-width: 768px) {
-      .wk-col {
-        height: 100%;
-        justify-content: center;
-        padding: 0 46px;
-        border-right: 1px solid rgba(255,255,255,0.12);
-        flex-shrink: 0;
-      }
-      .wk-col:last-child { border-right: 0; }
+      .wk-col { gap: 18px; padding: 0 46px; }
     }
+    .wk-col:last-child { border-right: 0; }
     .wk-head { display: flex; align-items: baseline; gap: 12px; }
     .wk-num { font-family: var(--font-ad); font-size: 13px; color: var(--peach); letter-spacing: 0.14em; }
     .wk-title {
       font-family: var(--font-script);
-      font-size: clamp(2rem, 3.4vw, 2.8rem);
+      font-size: clamp(1.7rem, 3.4vw, 2.8rem);
       color: #fff;
       margin: 0;
+      white-space: nowrap;
     }
-    .wk-row { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-end; }
-    @media (min-width: 768px) { .wk-row { flex-wrap: nowrap; } }
+    .wk-row { display: flex; flex-wrap: nowrap; gap: 16px; align-items: flex-end; }
+    @media (min-width: 768px) { .wk-row { gap: 22px; } }
 
     .work-item {
-      width: 245px;
+      width: 225px;
       flex-shrink: 0;
       display: flex; flex-direction: column; gap: 9px;
       transition: transform 0.32s var(--spring);
     }
     .work-item:hover { transform: translateY(-6px) scale(1.02); }
-    .work-item.wide { width: 310px; }
-    .work-item.reel { width: 215px; }
+    .work-item.wide { width: 270px; }
+    .work-item.reel { width: 192px; }
+    @media (min-width: 768px) {
+      .work-item { width: 245px; }
+      .work-item.wide { width: 310px; }
+      .work-item.reel { width: 215px; }
+    }
     .work-media {
       position: relative;
       border-radius: 16px;
@@ -1036,16 +1123,16 @@
     }
 
     .works-progress-bar {
-      display: none;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      position: absolute; bottom: 18px; left: 0; right: 0; z-index: 15;
     }
+    .wp-track { width: 140px; height: 3px; background: rgba(255,255,255,0.16); border-radius: 99px; overflow: hidden; }
+    .wp-fill { height: 100%; width: 100%; background: var(--peach); transform-origin: 0% 50%; transform: scaleX(0); }
+    .wp-label { font-family: var(--font-ad); font-size: 9.5px; letter-spacing: 0.16em; color: var(--peach); white-space: nowrap; }
     @media (min-width: 768px) {
-      .works-progress-bar {
-        display: flex; align-items: center; justify-content: center; gap: 16px;
-        position: absolute; bottom: 22px; left: 0; right: 0; z-index: 15;
-      }
-      .wp-track { width: 260px; height: 3px; background: rgba(255,255,255,0.16); border-radius: 99px; overflow: hidden; }
-      .wp-fill { height: 100%; width: 100%; background: var(--peach); transform-origin: 0% 50%; transform: scaleX(0); }
-      .wp-label { font-family: var(--font-ad); font-size: 10px; letter-spacing: 0.2em; color: var(--peach); }
+      .works-progress-bar { gap: 16px; bottom: 22px; }
+      .wp-track { width: 260px; }
+      .wp-label { font-size: 10px; letter-spacing: 0.2em; }
     }
 
     /* ==============================================================
@@ -1355,7 +1442,7 @@
         <div class="desktop-panel">
           <div class="os-spread">
             <!-- Left floating mini browser windows (Ref 3 Behance/Pinterest boards!) -->
-            <div style="display:flex;flex-direction:column;gap:18px;align-items:center;">
+            <div class="os-left-wins">
               <div class="mini-window" style="transform:rotate(-5deg);">
                 <div class="mini-win-dots"><span></span><span></span><span></span></div>
                 <div class="mini-win-grid">
@@ -1380,19 +1467,21 @@
             <!-- Center cutout + floating design toolbar + macOS dock (Ref 3!) -->
             <div class="os-subject">
               <img src="assets/karan-hero.png" alt="Karan Kumar creative mode" class="cutout" decoding="async" />
-              <div class="design-toolbar" aria-hidden="true">
-                <span>↖</span><span>#</span><span>□</span><span>✒</span><span class="active-t">T</span><span>💬</span><span>&lt;/&gt;</span>
-              </div>
-              <div class="macos-dock" style="margin-top:12px;">
-                <span class="dock-icon" title="Canva"><span style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#00c4cc,#7d2ae8);color:#fff;font-family:var(--font-shrikhand);font-size:10px;display:flex;align-items:center;justify-content:center;">Canva</span></span>
-                <span class="dock-icon" title="Figma"><img src="assets/tool-figma.png" alt="Figma" /></span>
-                <span class="dock-icon" title="CapCut"><img src="assets/tool-capcut.png" alt="CapCut" /></span>
-                <span class="dock-icon" title="DaVinci Resolve"><img src="assets/tool-davinci.png" alt="DaVinci" /></span>
+              <div class="os-dock-bar">
+                <div class="design-toolbar" aria-hidden="true">
+                  <span>↖</span><span>#</span><span>□</span><span>✒</span><span class="active-t">T</span><span>💬</span><span>&lt;/&gt;</span>
+                </div>
+                <div class="macos-dock" style="margin-top:12px;">
+                  <span class="dock-icon" title="Canva"><span style="width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#00c4cc,#7d2ae8);color:#fff;font-family:var(--font-shrikhand);font-size:10px;display:flex;align-items:center;justify-content:center;">Canva</span></span>
+                  <span class="dock-icon" title="Figma"><img src="assets/tool-figma.png" alt="Figma" /></span>
+                  <span class="dock-icon" title="CapCut"><img src="assets/tool-capcut.png" alt="CapCut" /></span>
+                  <span class="dock-icon" title="DaVinci Resolve"><img src="assets/tool-davinci.png" alt="DaVinci" /></span>
+                </div>
               </div>
             </div>
 
             <!-- Right Focus notification + glowing app stack with badge 100 (Ref 3!) -->
-            <div style="display:flex;flex-direction:column;align-items:center;">
+            <div class="os-right-widgets">
               <div class="focus-widget">
                 <div style="font-size:11px;color:#9ba3b4;display:flex;justify-content:space-between;">
                   <span>Focus Mode</span><span>Amritsar</span>
@@ -1891,9 +1980,12 @@
         });
       });
 
-      window.addEventListener('load', () => {
-        if (reduced || !window.gsap || !window.ScrollTrigger) return;
+      let scrollInitDone = false;
+      function initScrollChoreography() {
+        if (scrollInitDone || reduced || !window.gsap || !window.ScrollTrigger) return;
+        scrollInitDone = true;
         gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.config({ ignoreMobileResize: true });
 
         if (window.Lenis) {
           lenis = new Lenis({ duration: 1.08, smoothWheel: true });
@@ -1909,40 +2001,44 @@
           });
         };
 
-        mm.add('(min-width: 768px)', () => {
+        const bindDirectionalScroll = (isMobile) => {
+          const driftX = isMobile ? 32 : 60;
+          const scrubAmt = isMobile ? 0.6 : 1;
+
           // Floating directional drift in About
           gsap.from('.drift-left', {
-            x: -60, y: 20, opacity: 0.4, ease: 'none',
-            scrollTrigger: { trigger: '#about', start: 'top 85%', end: 'top 35%', scrub: 1 }
+            x: -driftX, y: 18, opacity: 0.45, ease: 'none',
+            scrollTrigger: { trigger: '#about', start: 'top 88%', end: 'top 35%', scrub: scrubAmt }
           });
           gsap.from('.drift-right', {
-            x: 60, y: -20, opacity: 0.4, ease: 'none',
-            scrollTrigger: { trigger: '#about', start: 'top 85%', end: 'top 35%', scrub: 1 }
+            x: driftX, y: -18, opacity: 0.45, ease: 'none',
+            scrollTrigger: { trigger: '#about', start: 'top 88%', end: 'top 35%', scrub: scrubAmt }
           });
           gsap.from('.drift-diag', {
-            x: -40, y: 40, rotation: -6, opacity: 0.3, ease: 'none',
-            scrollTrigger: { trigger: '#about', start: 'top 75%', end: 'center 50%', scrub: 1 }
+            x: -driftX * 0.7, y: 30, rotation: -5, opacity: 0.35, ease: 'none',
+            scrollTrigger: { trigger: '#about', start: 'top 78%', end: 'center 52%', scrub: scrubAmt }
           });
           gsap.to('#iosKeyboard', {
             rotateX: 12, y: -8, ease: 'none',
-            scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: 1 }
+            scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: scrubAmt }
           });
 
-          // OS Desktop L -> R glide
+          // OS Desktop L -> R glide (works on BOTH phone and desktop!)
           const desktopTrack = document.getElementById('desktopTrack');
-          const getDesktopDist = () => Math.max(0, desktopTrack.scrollWidth - window.innerWidth);
+          const desktopSec = document.getElementById('desktop');
+          const getDesktopDist = () => Math.max(0, desktopSec.clientWidth);
           gsap.fromTo(desktopTrack,
             { x: () => -getDesktopDist() },
             {
               x: 0, ease: 'none',
               scrollTrigger: {
-                trigger: '#desktop', pin: true, scrub: 1, invalidateOnRefresh: true,
-                end: () => '+=' + Math.max(900, getDesktopDist() * 1.1)
+                trigger: '#desktop', pin: true, scrub: scrubAmt, anticipatePin: 1, invalidateOnRefresh: true,
+                end: () => '+=' + Math.max(isMobile ? 560 : 900, getDesktopDist() * (isMobile ? 1.25 : 1.1))
               }
             }
           );
 
-          // Timeline UPWARD climb
+          // Timeline UPWARD climb (works on BOTH phone and desktop!)
           const shaft = document.getElementById('journeyShaft');
           const getClimbDist = () => Math.max(0, shaft.scrollHeight - window.innerHeight);
           gsap.fromTo(shaft,
@@ -1950,23 +2046,23 @@
             {
               y: 0, ease: 'none',
               scrollTrigger: {
-                trigger: '#journey', pin: true, scrub: 1, invalidateOnRefresh: true,
-                end: () => '+=' + Math.max(1500, getClimbDist() * 1.15)
+                trigger: '#journey', pin: true, scrub: scrubAmt, anticipatePin: 1, invalidateOnRefresh: true,
+                end: () => '+=' + Math.max(isMobile ? 1100 : 1500, getClimbDist() * (isMobile ? 0.95 : 1.15))
               }
             }
           );
 
-          // Works sticky horizontal gallery (about.senbuzy.com)
+          // Works sticky horizontal gallery (about.senbuzy.com — works on BOTH phone and desktop!)
           const worksTrack = document.getElementById('worksTrack');
           const wpFill = document.getElementById('wpFill');
           const wpLabel = document.getElementById('wpLabel');
-          const getWorksDist = () => Math.max(0, worksTrack.scrollWidth - window.innerWidth + 40);
+          const getWorksDist = () => Math.max(0, worksTrack.scrollWidth - window.innerWidth + (isMobile ? 24 : 40));
           gsap.to(worksTrack, {
             x: () => -getWorksDist(),
             ease: 'none',
             scrollTrigger: {
-              trigger: '#works', pin: true, scrub: 1, invalidateOnRefresh: true,
-              end: () => '+=' + Math.max(1800, getWorksDist() * 1.05),
+              trigger: '#works', pin: true, scrub: scrubAmt, anticipatePin: 1, invalidateOnRefresh: true,
+              end: () => '+=' + Math.max(isMobile ? 1400 : 1800, getWorksDist() * (isMobile ? 0.9 : 1.05)),
               onUpdate: (self) => {
                 if (wpFill) wpFill.style.transform = 'scaleX(' + self.progress + ')';
                 if (wpLabel) wpLabel.textContent = self.progress > 0.96 ? 'DONE ↓' : 'KEEP SCROLLING →';
@@ -1978,20 +2074,30 @@
             clearInlineTransforms();
             setTimeout(() => ScrollTrigger.refresh(), 50);
           };
-        });
+        };
 
-        mm.add('(max-width: 767px)', () => {
-          clearInlineTransforms();
-          setTimeout(() => { ScrollTrigger.refresh(); updateHUD(); }, 80);
-        });
+        mm.add('(min-width: 768px)', () => bindDirectionalScroll(false));
+        mm.add('(max-width: 767px)', () => bindDirectionalScroll(true));
 
+        let lastWidth = window.innerWidth;
         let resizeTimer;
         window.addEventListener('resize', () => {
+          if (window.innerWidth === lastWidth) return;
+          lastWidth = window.innerWidth;
           clearTimeout(resizeTimer);
           resizeTimer = setTimeout(() => { ScrollTrigger.refresh(); updateHUD(); }, 180);
         });
 
         setTimeout(() => { ScrollTrigger.refresh(); updateHUD(); }, 250);
+      }
+
+      if (document.readyState !== 'loading') initScrollChoreography();
+      else document.addEventListener('DOMContentLoaded', initScrollChoreography);
+      window.addEventListener('load', () => {
+        initScrollChoreography();
+        if (window.ScrollTrigger) {
+          setTimeout(() => { ScrollTrigger.refresh(); updateHUD(); }, 200);
+        }
       });
     })();
   </script>
