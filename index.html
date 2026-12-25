@@ -50,13 +50,13 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* about.senbuzy.com procedural risograph grain & diagonal hatch overlay */
+    /* about.senbuzy.com subtle procedural risograph grain overlay */
     .riso-layer {
       position: fixed;
       inset: 0;
       z-index: 90;
       pointer-events: none;
-      opacity: 0.2;
+      opacity: 0.08;
       mix-blend-mode: multiply;
       background-image:
         repeating-linear-gradient(-42deg, rgba(15,19,26,0.05) 0 1px, transparent 1px 4px),
@@ -178,12 +178,101 @@
     .hud-nav button.is-active, .hud-nav button:hover {
       background: var(--ink); color: #fff;
     }
-    @media (min-width: 960px) { .hud-nav { display: flex; } }
+    @media (min-width: 1020px) { .hud-nav { display: flex; } }
     @media (max-width: 520px) {
+      .hud { top: 10px; left: 10px; right: 10px; gap: 6px; }
+      .hud-group { gap: 5px; }
+      .hud-pill { padding: 5px 9px; font-size: 11px; gap: 4px; }
       .hud-brand .long { display: none; }
-      .hud-dir { max-width: 118px; overflow: hidden; text-overflow: ellipsis; }
+      .hud-dir { max-width: 104px; overflow: hidden; text-overflow: ellipsis; }
       .hide-xs { display: none; }
     }
+
+    /* Scroll Quest Game UI (Stars, SFX, Toast, Particles) */
+    .hud-score {
+      background: #fff066;
+      color: #141418;
+      border-color: rgba(20,20,24,0.12);
+      font-family: var(--font-puff);
+      font-size: 11px;
+    }
+    .hud-score.is-complete {
+      background: linear-gradient(135deg, #fff066, #ffcf33);
+      box-shadow: 0 6px 20px rgba(255,207,51,0.45);
+    }
+    .quest-star {
+      position: relative;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px;
+      border: 0; background: transparent; padding: 0;
+      cursor: pointer;
+      z-index: 14;
+      filter: drop-shadow(0 8px 14px rgba(255,188,20,0.45));
+      transition: transform 0.35s var(--spring), opacity 0.35s ease;
+    }
+    .quest-star:hover { transform: scale(1.22) rotate(12deg); }
+    .quest-star.is-collected {
+      transform: scale(1.45) translateY(-18px) rotate(36deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .star-float { position: absolute; }
+    .level-toast {
+      position: fixed;
+      bottom: 22px; left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: rgba(20,20,24,0.9);
+      backdrop-filter: blur(12px);
+      color: #fff066;
+      font-family: var(--font-puff);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,240,102,0.35);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 175;
+      white-space: nowrap;
+      transition: opacity 0.25s ease, transform 0.3s var(--spring);
+    }
+    .level-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .spark-pop {
+      position: fixed;
+      pointer-events: none;
+      z-index: 190;
+      font-family: var(--font-puff);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--pink);
+      text-shadow: 0 2px 0 #fff;
+      animation: popUp 0.75s ease-out forwards;
+    }
+    .spark-dot {
+      position: fixed;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 190;
+      animation: confettiFly 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+    @keyframes popUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(1.15); }
+    }
+    @keyframes confettiFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+    }
+    @keyframes boopBounce {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.22, 0.82) rotate(-10deg); }
+      70% { transform: scale(0.92, 1.12) rotate(8deg); }
+    }
+    .is-booped { animation: boopBounce 0.45s var(--spring); }
+    .interactive-chip { cursor: pointer; transition: transform 0.25s var(--spring); }
+    .interactive-chip:active { transform: scale(0.92); }
 
     /* Ambient animations */
     @keyframes floatY {
@@ -295,37 +384,25 @@
     .dock-sep { width: 1px; height: 30px; background: rgba(20,20,24,0.16); }
 
     /* ==============================================================
-       SECTION 1: HERO — "HAVE A CREATIVE MIND" + CRT TVs (Ref 1)
+       SECTION 1: HERO — MINIMALIST STUDIO + CRT TUNER (Ref 1)
        ============================================================== */
     #hero {
       position: relative;
       min-height: 100svh;
-      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f1f2f5 100%);
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f4f5f7 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 78px 20px 30px;
+      padding: 84px 20px 28px;
       overflow: hidden;
     }
-    .hero-meta {
-      position: absolute;
-      inset: 68px 28px auto;
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(20,20,24,0.48);
-      pointer-events: none;
-    }
-    @media (max-width: 640px) { .hero-meta { display: none; } }
 
     .hero-title-wrap {
       position: relative;
       text-align: center;
       z-index: 5;
-      margin-top: 8px;
+      margin-top: 10px;
     }
     .tape-pink {
       display: inline-block;
@@ -343,7 +420,7 @@
     .hero-creative {
       margin: 2px 0;
       font-family: var(--font-melty);
-      font-size: clamp(3.8rem, 11.5vw, 8.8rem);
+      font-size: clamp(3.6rem, 11vw, 8.6rem);
       line-height: 0.86;
       color: #ffffff;
       -webkit-text-stroke: clamp(3px, 0.45vw, 6px) var(--pink);
@@ -353,129 +430,130 @@
       user-select: none;
     }
     .hero-sub {
-      margin: 10px auto 0;
-      font-size: clamp(0.92rem, 1.3vw, 1.1rem);
-      color: rgba(20,20,24,0.75);
-      max-width: 540px;
+      margin: 12px auto 0;
+      font-size: clamp(0.92rem, 1.25vw, 1.06rem);
+      color: rgba(20,20,24,0.72);
+      max-width: 520px;
     }
-    .hero-sticky { position: absolute; left: -120px; top: 82px; z-index: 6; }
+    .hero-sticky { position: absolute; left: -115px; top: 80px; z-index: 6; }
     .creative-anchor { position: relative; display: inline-block; }
-    .hero-spider { position: absolute; right: 26px; top: calc(100% - 18px); z-index: 4; pointer-events: none; }
+    .hero-spider-btn {
+      position: absolute; right: 24px; top: calc(100% - 18px); z-index: 8;
+      background: transparent; border: 0; padding: 0; cursor: pointer;
+    }
     @media (max-width: 820px) {
       .hero-sticky { display: none; }
-      .hero-spider { right: 6px; top: calc(100% - 14px); transform: scale(0.76); }
+      .hero-spider-btn { right: -24px; top: calc(100% - 14px); transform: scale(0.6); transform-origin: top center; }
+      .hero-sub { font-size: 0.78rem; padding: 0 44px; }
     }
 
-    /* Floating motion-blurred 3D icons matching Ref 1 */
+    /* Minimal floating 3D-feel icons cleanly in open margin */
     .blur-icon {
       position: absolute;
-      width: clamp(56px, 6vw, 88px);
+      width: clamp(50px, 5vw, 72px);
       z-index: 3;
       pointer-events: none;
-      filter: drop-shadow(0 20px 26px rgba(15,19,26,0.2));
+      opacity: 0.9;
+      filter: drop-shadow(0 16px 22px rgba(15,19,26,0.16));
     }
-    .blur-icon.soft { filter: blur(1.4px) drop-shadow(0 18px 24px rgba(15,19,26,0.18)); }
-    .blur-icon.left { left: 3.5%; top: 44%; --r: -14deg; }
-    .blur-icon.right { right: 3.5%; top: 21%; --r: 16deg; }
+    .blur-icon.soft { filter: blur(1px) drop-shadow(0 16px 22px rgba(15,19,26,0.16)); }
+    .blur-icon.left { left: 4%; top: 44%; --r: -12deg; }
+    .blur-icon.right { right: 4%; top: 24%; --r: 14deg; }
     @media (max-width: 720px) {
-      .blur-icon.left { left: 2%; top: 34%; width: 46px; }
-      .blur-icon.right { right: 2%; top: 20%; width: 46px; }
+      .blur-icon.left { left: 3%; top: 36%; width: 40px; }
+      .blur-icon.right { right: 3%; top: 20%; width: 40px; }
     }
 
-    /* Stacked Retro CRT TVs + Karan Cutout (Ref 1 centerpiece) */
+    /* Minimalist 3-CRT Setup + Karan Cutout + Playable Channel TV */
     .crt-stage {
       position: relative;
-      width: min(980px, 100%);
+      width: min(880px, 100%);
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      margin-top: 18px;
-      padding-bottom: 24px;
+      margin-top: 22px;
+      padding-bottom: 22px;
       z-index: 4;
     }
     .crt-grid {
       position: relative;
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr 1.15fr 1.15fr;
+      grid-template-columns: 1fr 1.18fr 1fr;
       align-items: end;
-      gap: 12px;
+      gap: 16px;
       z-index: 2;
     }
     @media (max-width: 640px) {
-      .crt-grid { grid-template-columns: 1fr 1fr; }
+      .crt-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
       .crt-left { display: none; }
     }
     .crt {
       background: linear-gradient(160deg, #272930 0%, #111216 100%);
       border-radius: 18px;
-      padding: 12px 12px 16px;
-      box-shadow: 0 22px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.16);
+      padding: 11px 11px 15px;
+      box-shadow: 0 20px 36px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.14);
       position: relative;
     }
+    .crt-interactive { cursor: pointer; transition: transform 0.25s var(--spring); }
+    .crt-interactive:hover { transform: translateY(-4px); }
     .crt-screen {
       position: relative;
-      border-radius: 14px;
+      border-radius: 13px;
       overflow: hidden;
       aspect-ratio: 4/3;
       background: #101014;
-      box-shadow: inset 0 0 22px rgba(0,0,0,0.65);
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.65);
     }
     .crt-screen::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, transparent 42%);
+      background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, transparent 40%);
       pointer-events: none;
     }
     .crt-screen img, .crt-screen canvas {
       width: 100%; height: 100%; object-fit: cover; display: block;
     }
-    .crt-screen.red-tint img { filter: saturate(1.25) contrast(1.08); }
+    .crt-screen.red-tint img { filter: saturate(1.22) contrast(1.06); }
     .crt-screen.violet-screen {
       background: linear-gradient(145deg, #7449f8 0%, #3723a8 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       color: #fff; text-align: center; padding: 10px;
     }
+    .crt-ch-tag {
+      position: absolute; top: 8px; left: 10px; z-index: 3;
+      background: rgba(15,19,26,0.74); color: #fff066;
+      font-family: var(--font-ad); font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+      padding: 2px 7px; border-radius: 999px;
+    }
     .crt-led {
-      position: absolute; bottom: 6px; right: 14px;
+      position: absolute; bottom: 5px; right: 14px;
       width: 6px; height: 6px; border-radius: 50%; background: #36e275;
       box-shadow: 0 0 6px #36e275;
-    }
-    .crt-stack-right { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .crt-small { width: 76%; margin-top: 8px; }
-    .crt-small::before {
-      content: '';
-      position: absolute;
-      top: -10px; left: 50%; transform: translateX(-50%);
-      width: 44%; height: 10px;
-      border: 4px solid #1b1d22;
-      border-bottom: 0;
-      border-radius: 10px 10px 0 0;
-      pointer-events: none;
     }
     .hero-karan-cutout {
       position: absolute;
       bottom: 8px; left: 50%;
       transform: translateX(-50%);
-      height: clamp(310px, 46vh, 460px);
+      height: clamp(280px, 43vh, 420px);
       width: auto;
       z-index: 6;
-      filter: drop-shadow(0 24px 36px rgba(15,19,26,0.28));
+      filter: drop-shadow(0 22px 32px rgba(15,19,26,0.24));
       pointer-events: none;
     }
     @media (max-width: 640px) {
-      .hero-karan-cutout { height: 270px; position: relative; left: auto; transform: none; margin: 0 auto -60px; }
+      .hero-karan-cutout { height: 240px; position: relative; left: auto; transform: none; margin: 0 auto -54px; }
       .crt-stage { flex-direction: column; align-items: center; }
     }
     .hero-cables {
-      position: absolute; bottom: 0; left: 0; width: 100%; height: 48px;
-      z-index: 1; pointer-events: none; opacity: 0.85;
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 40px;
+      z-index: 1; pointer-events: none; opacity: 0.65;
     }
     .hero-scroll-cue {
       font-family: var(--font-script);
       font-size: 16px;
-      color: rgba(20,20,24,0.62);
+      color: rgba(20,20,24,0.68);
       cursor: pointer;
       background: transparent;
       border: 0;
@@ -484,143 +562,102 @@
     }
 
     /* ==============================================================
-       SECTION 2: ABOUT — iOS CALENDAR + KEYBOARD COLLAGE (Ref 2)
+       SECTION 2: ABOUT — MINIMALIST STUDIO PROFILE (Ref 2 Clean Edit)
        ============================================================== */
     #about {
       position: relative;
       min-height: 100svh;
       background: #ffffff;
-      padding: 84px 20px 0;
+      padding: 88px 24px 68px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
+      gap: 36px;
     }
-    .ios-cal-bg {
-      position: absolute;
-      inset: 58px 0 0;
-      padding: 16px 32px;
-      max-width: 1200px;
+    .about-min-header {
+      max-width: 1060px;
+      width: 100%;
       margin: 0 auto;
-      pointer-events: none;
-      user-select: none;
-      z-index: 1;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid #ebedf2;
+      padding-bottom: 12px;
+      position: relative;
+      z-index: 4;
     }
-    .ios-cal-topbar {
-      display: flex; align-items: center; justify-content: space-between;
+    .about-min-year {
+      font-family: var(--font-ad);
+      font-size: 15px;
+      font-weight: 600;
       color: var(--ios-red);
-      font-family: var(--font-ad);
-      font-size: 18px; font-weight: 500;
     }
-    .ios-cal-month {
+    .about-min-degree {
       font-family: var(--font-ad);
-      font-size: clamp(2.4rem, 5.4vw, 4.2rem);
-      line-height: 1.02;
+      font-size: clamp(1.5rem, 3.2vw, 2.3rem);
       font-weight: 700;
-      color: #141418;
-      margin: 4px 0 10px;
       letter-spacing: -0.02em;
+      color: var(--ink);
     }
-    .ios-cal-days, .ios-cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-    }
-    .ios-cal-days span {
-      font-family: var(--font-ad); font-size: 12px; font-weight: 600;
-      color: #777d87; padding-bottom: 8px;
-    }
-    .ios-cal-grid span {
-      font-family: var(--font-ad); font-size: clamp(1rem, 2.2vw, 1.5rem); font-weight: 600;
-      color: rgba(20,20,24,0.22);
-      border-top: 1px solid #e6e8ee;
-      padding: 12px 2px 34px;
-    }
-    .ios-cal-grid span.hl { color: var(--ios-red); }
-
-    @media (max-width: 767px) { .ios-cal-bg { opacity: 0.42; padding: 14px 18px; } }
     .about-stage {
       position: relative;
       z-index: 5;
-      max-width: 1120px;
+      max-width: 1060px;
       width: 100%;
-      margin: 128px auto 0;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 28px;
+      gap: 40px;
     }
     @media (max-width: 900px) {
-      .about-stage { grid-template-columns: 1fr; margin-top: 116px; justify-items: center; }
+      .about-stage { grid-template-columns: 1fr; gap: 28px; justify-items: center; }
     }
     .about-center-card {
       position: relative;
-      width: clamp(250px, 28vw, 330px);
+      width: clamp(235px, 25vw, 300px);
       aspect-ratio: 3/4;
-      border-radius: 36px;
-      background: linear-gradient(180deg, #8e98aa 0%, #283041 100%);
-      box-shadow: 0 28px 56px rgba(15,19,26,0.22);
+      border-radius: 32px;
+      background: linear-gradient(180deg, #98a2b3 0%, #2a3242 100%);
+      box-shadow: 0 24px 48px rgba(15,19,26,0.16);
       overflow: visible;
       display: flex; align-items: flex-end; justify-content: center;
+      transition: transform 0.35s var(--spring);
+      cursor: pointer;
     }
+    .about-center-card:hover { transform: translateY(-4px) rotate(-1deg); }
     .about-center-card .portrait {
       width: 92%;
       height: auto;
       position: relative;
       z-index: 3;
-      border-radius: 0 0 32px 32px;
+      border-radius: 0 0 28px 28px;
       display: block;
     }
     .pixel-mosaic {
       position: absolute;
-      width: 34px; height: 34px;
+      width: 22px; height: 22px;
       z-index: 2;
-      background: linear-gradient(135deg, #3c4353, #a0a7b5);
-      opacity: 0.72;
+      background: #2b82f6;
+      opacity: 0.7;
     }
     .about-col-left, .about-col-right {
-      display: flex; flex-direction: column; gap: 16px;
+      display: flex; flex-direction: column; gap: 18px;
       position: relative; z-index: 6;
     }
     .about-quote {
       font-family: var(--font-script);
-      font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+      font-size: clamp(1.05rem, 1.5vw, 1.32rem);
       color: var(--pink);
       margin: 0;
-      max-width: 380px;
+      max-width: 360px;
     }
-    .ios-keyboard-wrap {
-      position: relative;
-      z-index: 6;
-      width: min(860px, 96%);
-      margin: 26px auto -4px;
-      perspective: 700px;
+    .tool-chip {
+      cursor: pointer;
+      transition: transform 0.25s var(--spring);
     }
-    .ios-keyboard {
-      background: linear-gradient(180deg, #d7dbe2 0%, #cfd3db 100%);
-      border-radius: 22px 22px 0 0;
-      padding: 12px 14px 10px;
-      transform: rotateX(24deg);
-      transform-origin: bottom center;
-      box-shadow: 0 -8px 28px rgba(15,19,26,0.12);
-      display: flex; flex-direction: column; gap: 7px;
-      user-select: none;
-    }
-    .kb-row { display: flex; justify-content: center; gap: 6px; }
-    .kb-key {
-      flex: 1;
-      max-width: 58px;
-      height: 36px;
-      background: #fff;
-      color: var(--ink);
-      border-radius: 7px;
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-ad); font-size: 14px; font-weight: 500;
-      box-shadow: 0 2px 0 rgba(0,0,0,0.2);
-    }
-    .kb-key.space { flex: 4.5; max-width: none; font-size: 12px; color: #666; }
-    .kb-key.search { flex: 1.8; max-width: none; background: var(--ios-blue); color: #fff; font-weight: 600; font-size: 13px; }
-    .kb-key.fn { background: #aeb5c2; font-size: 12px; flex: 1.3; max-width: 68px; }
-    @media (max-width: 520px) { .kb-key { height: 28px; font-size: 11px; } .ios-keyboard { padding: 8px; gap: 5px; } }
+    .tool-chip:hover { transform: translateY(-5px) scale(1.08); }
 
     /* ==============================================================
        SECTION 3: OS DESKTOP COLLAGE & TOOLS (→ L→R, Ref 3)
@@ -674,56 +711,57 @@
     }
     .os-spread {
       position: relative;
-      max-width: 1180px;
+      max-width: 1120px;
       width: 100%;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 24px;
+      gap: 36px;
     }
     .os-left-wins { display: flex; flex-direction: column; gap: 18px; align-items: center; }
     .os-right-widgets { display: flex; flex-direction: column; align-items: center; }
     .os-dock-bar { display: flex; flex-direction: column; align-items: center; }
     @media (max-width: 900px) and (min-width: 768px) {
-      .os-spread { gap: 14px; }
+      .os-spread { gap: 18px; }
       .os-subject img.cutout { height: clamp(220px, 42svh, 360px); }
     }
     .mini-window {
       background: #fff;
-      border-radius: 16px;
-      padding: 10px;
-      box-shadow: 0 20px 38px rgba(15,19,26,0.14);
-      max-width: 265px;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 20px 42px rgba(15,19,26,0.12);
+      max-width: 270px;
       width: 100%;
+      transform: rotate(-3deg);
     }
-    .mini-win-dots { display: flex; gap: 5px; margin-bottom: 8px; }
+    .mini-win-dots { display: flex; gap: 5px; margin-bottom: 9px; }
     .mini-win-dots span { width: 8px; height: 8px; border-radius: 50%; background: #ff5f57; }
     .mini-win-dots span:nth-child(2) { background: #febc2e; }
     .mini-win-dots span:nth-child(3) { background: #28c840; }
-    .mini-win-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-    .mini-win-grid img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px; display: block; }
-    .mini-win-label { font-family: var(--font-ad); font-size: 11px; font-weight: 600; color: #444; margin-top: 7px; display: block; }
+    .mini-win-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .mini-win-grid img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 7px; display: block; }
+    .mini-win-label { font-family: var(--font-ad); font-size: 11px; font-weight: 600; color: #444; margin-top: 8px; display: block; }
 
     .os-subject {
       position: relative;
       display: flex; flex-direction: column; align-items: center;
     }
     .os-subject img.cutout {
-      height: clamp(290px, 50vh, 460px);
+      height: clamp(290px, 48vh, 440px);
       width: auto;
       display: block;
-      filter: drop-shadow(0 28px 34px rgba(15,19,26,0.24));
+      filter: drop-shadow(0 24px 32px rgba(15,19,26,0.2));
     }
     .focus-widget {
-      background: rgba(25,29,38,0.88);
+      background: rgba(25,29,38,0.9);
       backdrop-filter: blur(16px);
       color: #fff;
       border-radius: 22px;
-      padding: 14px 18px;
-      box-shadow: 0 22px 44px rgba(15,19,26,0.25);
-      max-width: 270px;
+      padding: 16px 20px;
+      box-shadow: 0 22px 44px rgba(15,19,26,0.22);
+      max-width: 275px;
       width: 100%;
-      transform: rotate(3deg);
+      transform: rotate(2deg);
     }
     .focus-row {
       background: rgba(255,255,255,0.1);
@@ -736,95 +774,61 @@
     .focus-row span:last-child { white-space: nowrap; }
     .focus-row.on { background: #e6ecf8; color: var(--ink); font-weight: 600; }
 
-    .app-stack {
-      display: grid; grid-template-columns: repeat(2, auto); gap: 14px;
-      justify-content: center; margin-top: 16px;
-    }
-    .app-tile {
-      position: relative;
-      width: 68px; height: 68px;
-      border-radius: 18px;
-      background: #fff;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: 0 14px 28px rgba(15,19,26,0.16);
-      font-size: 10px; font-weight: 700; color: var(--ink);
-      transition: transform 0.25s var(--spring);
-    }
-    .app-tile:hover { transform: scale(1.12) rotate(-4deg); }
-    .app-tile img { width: 46px; height: 46px; object-fit: contain; border-radius: 10px; }
-    .notif-badge {
-      position: absolute; top: -7px; right: -7px;
-      background: var(--ios-red); color: #fff;
-      font-size: 10px; font-weight: 700;
-      padding: 2px 6px; border-radius: 999px;
-      box-shadow: 0 3px 6px rgba(255,59,48,0.4);
-    }
     .design-toolbar {
-      display: inline-flex; align-items: center; gap: 12px;
-      padding: 8px 14px;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 10px;
       border-radius: 14px;
-      background: rgba(255,255,255,0.52);
+      background: rgba(255,255,255,0.65);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.7);
-      box-shadow: 0 10px 26px rgba(15,19,26,0.12);
-      font-family: var(--font-ad); font-size: 14px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: 0 10px 26px rgba(15,19,26,0.1);
+      font-family: var(--font-ad); font-size: 13px; font-weight: 700;
       margin-top: 12px;
     }
-    .design-toolbar .active-t {
-      background: #ff6b2c; color: #fff;
+    .tb-btn {
+      background: transparent; border: 0; color: var(--ink);
       width: 28px; height: 28px; border-radius: 7px;
       display: inline-flex; align-items: center; justify-content: center;
+      font-family: inherit; font-size: inherit; font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.2s var(--spring);
     }
+    .tb-btn:hover { transform: translateY(-2px); }
+    .tb-btn.is-on { background: #ff6b2c; color: #fff; }
     @media (max-width: 767px) {
       .os-spread {
-        grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
         grid-template-areas:
           "wins wins"
           "subj widgets"
           "bar bar";
-        gap: 12px 6px;
+        gap: 14px 8px;
         align-items: center;
         justify-items: center;
         max-width: 100%;
         width: 100%;
       }
-      .os-left-wins {
-        grid-area: wins;
-        flex-direction: row;
-        gap: 8px;
-        width: 100%;
-        min-width: 0;
-        justify-content: center;
-      }
-      .os-left-wins .mini-window { flex: 1; min-width: 0; max-width: 168px; padding: 6px; border-radius: 12px; }
-      .os-left-wins .mini-win-dots { margin-bottom: 5px; }
+      .os-left-wins { grid-area: wins; flex-direction: row; width: 100%; justify-content: center; }
+      .os-left-wins .mini-window { max-width: 220px; padding: 8px; border-radius: 14px; transform: rotate(-2deg); }
+      .os-left-wins .mini-win-dots { margin-bottom: 6px; }
       .os-left-wins .mini-win-dots span { width: 6px; height: 6px; }
-      .os-left-wins .mini-win-label { font-size: 9px; margin-top: 4px; }
+      .os-left-wins .mini-win-label { font-size: 10px; margin-top: 5px; }
       .os-subject { display: contents; }
       .os-subject img.cutout {
         grid-area: subj;
-        height: clamp(190px, 34svh, 280px);
+        height: clamp(195px, 34svh, 275px);
         max-width: 100%;
         object-fit: contain;
         justify-self: center;
       }
-      .os-dock-bar {
-        grid-area: bar;
-        gap: 9px;
-        width: 100%;
-        min-width: 0;
-      }
-      .os-dock-bar .design-toolbar { margin-top: 0; padding: 6px 12px; gap: 10px; font-size: 12.5px; }
-      .os-dock-bar .design-toolbar .active-t { width: 24px; height: 24px; }
+      .os-dock-bar { grid-area: bar; gap: 9px; width: 100%; min-width: 0; }
+      .os-dock-bar .design-toolbar { margin-top: 0; padding: 5px 8px; gap: 4px; font-size: 12px; }
+      .os-dock-bar .tb-btn { width: 25px; height: 25px; }
       .os-dock-bar .macos-dock { margin-top: 0 !important; padding: 8px 14px; gap: 11px; border-radius: 22px; }
       .os-dock-bar .dock-icon { width: 38px; height: 38px; }
       .os-right-widgets { grid-area: widgets; gap: 10px; width: 100%; min-width: 0; }
-      .focus-widget { padding: 10px 11px; border-radius: 16px; max-width: 184px; transform: rotate(2deg); }
-      .focus-row { padding: 6px 8px; font-size: 9.5px; gap: 6px; margin-top: 5px; border-radius: 9px; }
-      .app-stack { gap: 10px; margin-top: 2px; }
-      .app-tile { width: 54px; height: 54px; border-radius: 14px; font-size: 9px; }
-      .app-tile svg { width: 20px; height: 20px; }
-      .notif-badge { font-size: 8.5px; padding: 1px 5px; top: -5px; right: -5px; }
+      .focus-widget { padding: 12px 12px; border-radius: 18px; max-width: 192px; transform: rotate(2deg); }
+      .focus-row { padding: 7px 9px; font-size: 10.5px; gap: 6px; margin-top: 6px; border-radius: 10px; }
     }
 
     /* Spread B: All 10 Skills + 5 Capabilities */
@@ -999,15 +1003,15 @@
       }
     }
     .wk-col {
-      display: flex; flex-direction: column; gap: 16px;
+      display: flex; flex-direction: column; gap: 18px;
       height: 100%;
       justify-content: center;
-      padding: 0 26px;
-      border-right: 1px solid rgba(255,255,255,0.12);
+      padding: 0 32px;
+      border-right: 1px solid rgba(255,255,255,0.1);
       flex-shrink: 0;
     }
     @media (min-width: 768px) {
-      .wk-col { gap: 18px; padding: 0 46px; }
+      .wk-col { gap: 22px; padding: 0 56px; }
     }
     .wk-col:last-child { border-right: 0; }
     .wk-head { display: flex; align-items: baseline; gap: 12px; }
@@ -1019,13 +1023,14 @@
       margin: 0;
       white-space: nowrap;
     }
-    .wk-row { display: flex; flex-wrap: nowrap; gap: 16px; align-items: flex-end; }
-    @media (min-width: 768px) { .wk-row { gap: 22px; } }
+    .wk-row { display: flex; flex-wrap: nowrap; gap: 22px; align-items: flex-end; }
+    @media (min-width: 768px) { .wk-row { gap: 30px; } }
 
     .work-item {
       width: 225px;
       flex-shrink: 0;
       display: flex; flex-direction: column; gap: 9px;
+      cursor: pointer;
       transition: transform 0.32s var(--spring);
     }
     .work-item:hover { transform: translateY(-6px) scale(1.02); }
@@ -1202,25 +1207,31 @@
     <button type="button" class="loader-skip" id="loaderSkip">skip</button>
   </div>
 
-  <!-- Minimal floating HUD -->
+  <!-- Minimal floating HUD + Quest Score -->
   <header class="hud">
     <div class="hud-group">
       <button type="button" class="hud-pill hud-brand" data-go="hero">
         Karan<span class="long">&nbsp;Kumar</span>
       </button>
-      <span class="hud-pill hud-dir" id="dirBadge" aria-live="polite">↓ Creative</span>
+      <span class="hud-pill hud-dir" id="dirBadge" aria-live="polite">LVL 1 ↓</span>
+      <button type="button" class="hud-pill hud-score" id="scorePill" title="Stars collected across the 6 scroll levels">
+        ★ <span id="starCount">0</span>/6
+      </button>
     </div>
 
     <nav class="hud-nav" aria-label="Sections">
       <button type="button" class="is-active" data-go="hero">↓ Cover</button>
       <button type="button" data-go="about">↘ About</button>
-      <button type="button" data-go="desktop">→ Desktop</button>
-      <button type="button" data-go="journey">↑ Timeline</button>
+      <button type="button" data-go="desktop">→ Lab</button>
+      <button type="button" data-go="journey">↑ Climb</button>
       <button type="button" data-go="works">← Works</button>
-      <button type="button" data-go="contact">↓ Contact</button>
+      <button type="button" data-go="contact">↓ Finish</button>
     </nav>
 
     <div class="hud-group">
+      <button type="button" class="hud-pill" id="sfxBtn" aria-label="Toggle game sound effects" title="Game Sound FX">
+        <span id="sfxIcon">🔊</span><span class="hide-xs" id="sfxText">SFX</span>
+      </button>
       <button type="button" class="hud-pill" id="calmBtn" aria-label="Toggle ambient motion">
         <span id="calmIcon">⏸</span><span class="hide-xs" id="calmText">Calm</span>
       </button>
@@ -1232,14 +1243,9 @@
 
   <main>
     <!-- ============================================================
-         SECTION 1: HERO — "HAVE A CREATIVE MIND" + CRT TVs (Ref 1)
+         LVL 1: HERO — MINIMALIST STUDIO + CRT TUNER (Ref 1)
          ============================================================ -->
     <section id="hero">
-      <div class="hero-meta">
-        <span>Karan Kumar · Creative &amp; Content</span>
-        <span>Amritsar, India — 2026</span>
-      </div>
-
       <!-- Motion-blurred 3D-feel floating app icons -->
       <img src="assets/tool-figma.png" alt="" class="blur-icon soft left anim-float" />
       <img src="assets/tool-capcut.png" alt="" class="blur-icon soft right anim-float-slow" />
@@ -1253,16 +1259,18 @@
         <div><span class="tape-pink">HAVE A</span></div>
         <div class="creative-anchor">
           <h1 class="hero-creative">CREATIVE</h1>
-          <!-- Dangling cartoon spider anchored directly beneath the E of CREATIVE (Ref 1) -->
-          <svg class="hero-spider anim-spider" width="44" height="114" viewBox="0 0 46 116" fill="none" aria-hidden="true">
-            <line x1="23" y1="0" x2="23" y2="82" stroke="#141418" stroke-width="1.8" stroke-dasharray="3 2" />
-            <circle cx="23" cy="90" r="10" fill="#141418" />
-            <circle cx="19" cy="91" r="3" fill="#fff" />
-            <circle cx="27" cy="91" r="3" fill="#fff" />
-            <circle cx="19.5" cy="91.5" r="1.4" fill="#141418" />
-            <circle cx="26.5" cy="91.5" r="1.4" fill="#141418" />
-            <path d="M14 85C7 81 5 76 3 74M13 90C6 90 4 94 2 97M15 96C9 100 7 105 6 108M32 85C39 81 41 76 43 74M33 90C40 90 42 94 44 97M31 96C37 100 39 105 40 108" stroke="#141418" stroke-width="2" stroke-linecap="round" />
-          </svg>
+          <!-- Interactive dangling cartoon spider (tap or hover to boop!) -->
+          <button type="button" class="hero-spider-btn anim-spider" id="spiderBoop" aria-label="Boop cartoon spider">
+            <svg width="44" height="114" viewBox="0 0 46 116" fill="none" aria-hidden="true">
+              <line x1="23" y1="0" x2="23" y2="82" stroke="#141418" stroke-width="1.8" stroke-dasharray="3 2" />
+              <circle cx="23" cy="90" r="10" fill="#141418" />
+              <circle cx="19" cy="91" r="3" fill="#fff" />
+              <circle cx="27" cy="91" r="3" fill="#fff" />
+              <circle cx="19.5" cy="91.5" r="1.4" fill="#141418" />
+              <circle cx="26.5" cy="91.5" r="1.4" fill="#141418" />
+              <path d="M14 85C7 81 5 76 3 74M13 90C6 90 4 94 2 97M15 96C9 100 7 105 6 108M32 85C39 81 41 76 43 74M33 90C40 90 42 94 44 97M31 96C37 100 39 105 40 108" stroke="#141418" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
         </div>
         <div><span class="tape-pink bottom">MIND</span></div>
 
@@ -1272,7 +1280,12 @@
         </p>
       </div>
 
-      <!-- Stacked Retro CRT Televisions + Karan cutout (Ref 1!) -->
+      <!-- Collectible Star #1 -->
+      <button type="button" class="quest-star star-float anim-float" data-star="1" style="top:40%;right:12%;" aria-label="Collect Level 1 Star">
+        <svg viewBox="0 0 40 40" width="38" height="38"><path d="M20 3l4.9 10 11 1.6-8 7.8 1.9 11-9.8-5.2-9.8 5.2 1.9-11-8-7.8 11-1.6z" fill="#ffcf33" stroke="#141418" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- Clean 3-CRT Setup + Karan Cutout + Playable Channel TV -->
       <div class="crt-stage">
         <img src="assets/karan-hero.png" alt="Karan Kumar" class="hero-karan-cutout" fetchpriority="high" />
 
@@ -1284,64 +1297,47 @@
             <span class="crt-led"></span>
           </div>
 
-          <div class="crt" style="margin-bottom: 4px;">
+          <div class="crt crt-interactive" id="crtTuner" style="margin-bottom: 4px;" title="Tap TV to switch channel!">
             <div class="crt-screen">
               <canvas id="crtStatic" width="240" height="180" aria-hidden="true"></canvas>
+              <span class="crt-ch-tag" id="crtChTag">CH 01 · STATIC</span>
             </div>
             <span class="crt-led"></span>
           </div>
 
-          <div class="crt-stack-right">
-            <div class="crt crt-small" style="transform: rotate(1.5deg);">
-              <div class="crt-screen">
-                <img src="assets/raw_kohl.jpg" alt="Kohl campaign frame" style="object-position: center 12%;" />
-              </div>
-              <span class="crt-led"></span>
+          <div class="crt" style="transform: rotate(2deg);">
+            <div class="crt-screen violet-screen">
+              <span style="font-family:var(--font-goofy);font-size:28px;line-height:0.95;">reels &amp;<br />design</span>
+              <span style="font-family:var(--font-script);font-size:13px;color:#fff066;margin-top:6px;">scroll quest ↓</span>
             </div>
-            <div class="crt" style="width:100%;">
-              <div class="crt-screen violet-screen">
-                <span style="font-family:var(--font-goofy);font-size:28px;line-height:0.95;">reels &amp;<br />design</span>
-                <span style="font-family:var(--font-script);font-size:13px;color:#fff066;margin-top:6px;">scroll to explore</span>
-              </div>
-              <span class="crt-led"></span>
-            </div>
+            <span class="crt-led"></span>
           </div>
         </div>
 
-        <svg class="hero-cables" viewBox="0 0 920 50" fill="none" aria-hidden="true">
-          <path d="M120 8 C110 44, 240 46, 360 18 C430 4, 520 48, 660 22" stroke="#18181d" stroke-width="3" stroke-linecap="round" />
-          <path d="M740 8 C720 42, 820 44, 890 24" stroke="#18181d" stroke-width="2.5" stroke-linecap="round" />
+        <svg class="hero-cables" viewBox="0 0 880 40" fill="none" aria-hidden="true">
+          <path d="M160 6 C210 36, 360 36, 440 16 C520 0, 640 36, 720 14" stroke="#18181d" stroke-width="2.6" stroke-linecap="round" />
         </svg>
       </div>
 
       <button type="button" class="hero-scroll-cue anim-float" data-go="about">
-        scroll down — it moves sideways &amp; UP ↓
+        scroll to start quest — it moves sideways &amp; UP ↓
       </button>
     </section>
 
     <!-- ============================================================
-         SECTION 2: ABOUT — iOS CALENDAR + KEYBOARD COLLAGE (Ref 2)
+         LVL 2: ABOUT — MINIMALIST PROFILE STAGE (Ref 2 Clean Edit)
          ============================================================ -->
     <section id="about">
-      <div class="ios-cal-bg" aria-hidden="true">
-        <div class="ios-cal-topbar">
-          <span>&lt; 2026</span>
-          <span style="display:flex;gap:14px;">⌕ &nbsp; ＋</span>
-        </div>
-        <div class="ios-cal-month">B.Com · GNDU</div>
-        <div class="ios-cal-days">
-          <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
-        </div>
-        <div class="ios-cal-grid">
-          <span>1</span><span>2</span><span class="hl">3</span><span>4</span><span>5</span><span>6</span><span>7</span>
-          <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
-          <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
-          <span>22</span><span>23</span><span>24</span><span>25</span><span class="hl">26</span><span>27</span><span>28</span>
-        </div>
+      <div class="about-min-header">
+        <span class="about-min-year">&lt; 2026 · Amritsar</span>
+        <span class="about-min-degree">B.Com · GNDU</span>
       </div>
 
+      <button type="button" class="quest-star star-float anim-float-slow" data-star="2" style="top:16%;right:7%;" aria-label="Collect Level 2 Star">
+        <svg viewBox="0 0 40 40" width="38" height="38"><path d="M20 3l4.9 10 11 1.6-8 7.8 1.9 11-9.8-5.2-9.8 5.2 1.9-11-8-7.8 11-1.6z" fill="#ffcf33" stroke="#141418" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      </button>
+
       <div class="about-stage">
-        <!-- Left iMessage bubbles & quote -->
         <div class="about-col-left">
           <div class="imsg blue drift-left">
             I’m a B.Com graduate with a creative mindset and a passion for content, photography, design, and video editing. I enjoy turning ideas into engaging visual content and handle projects from concept to final execution.
@@ -1351,12 +1347,9 @@
           </p>
         </div>
 
-        <!-- Center cutout card with blue selection handles + pixel mosaic (Ref 2!) -->
-        <div class="about-center-card">
-          <span class="pixel-mosaic" style="top:28px;left:-14px;"></span>
-          <span class="pixel-mosaic" style="top:62px;left:12px;width:22px;height:22px;background:#202634;"></span>
-          <span class="pixel-mosaic" style="bottom:74px;right:-16px;background:#ec1875;width:26px;height:26px;"></span>
-          <span class="pixel-mosaic" style="bottom:44px;right:12px;width:20px;height:20px;background:#1686ff;"></span>
+        <div class="about-center-card" id="portraitCard" title="Tap for a studio pop!">
+          <span class="pixel-mosaic" style="top:24px;left:-10px;"></span>
+          <span class="pixel-mosaic" style="bottom:36px;right:-10px;background:#ec1875;width:18px;height:18px;"></span>
 
           <div class="sel-box" style="width:94%;padding:8px 4px 0;margin-bottom:0;z-index:4;">
             <span class="sel-dot tl"></span>
@@ -1367,44 +1360,25 @@
           </div>
         </div>
 
-        <!-- Right iMessage bubble + floating tool badges -->
         <div class="about-col-right">
           <div class="imsg gray drift-right">
             Motivated B.Com student (2023–2026) with a strong creative portfolio spanning video editing, photography, UI design, and social media content. I also love the business side of creativity — looking for an internship to contribute meaningfully to a growing team.
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;" class="drift-up">
-            <img src="assets/tool-davinci.png" alt="DaVinci Resolve" style="width:52px;height:52px;border-radius:14px;filter:drop-shadow(0 12px 18px rgba(0,0,0,0.18));" />
-            <img src="assets/tool-figma.png" alt="Figma" style="width:48px;height:48px;border-radius:12px;filter:drop-shadow(0 12px 18px rgba(0,0,0,0.18));" />
-            <img src="assets/tool-capcut.png" alt="CapCut" style="width:48px;height:48px;border-radius:12px;filter:drop-shadow(0 12px 18px rgba(0,0,0,0.18));" />
-            <span style="display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#00c4cc,#7d2ae8);color:#fff;font-family:var(--font-shrikhand);font-size:12px;box-shadow:0 12px 18px rgba(0,0,0,0.18);">Canva</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3D Perspective iOS Keyboard (Ref 2!) -->
-      <div class="ios-keyboard-wrap" aria-hidden="true">
-        <div class="ios-keyboard" id="iosKeyboard">
-          <div class="kb-row">
-            <span class="kb-key">q</span><span class="kb-key">w</span><span class="kb-key">e</span><span class="kb-key">r</span><span class="kb-key">t</span><span class="kb-key">y</span><span class="kb-key">u</span><span class="kb-key">i</span><span class="kb-key">o</span><span class="kb-key">p</span>
-          </div>
-          <div class="kb-row">
-            <span class="kb-key">a</span><span class="kb-key">s</span><span class="kb-key">d</span><span class="kb-key">f</span><span class="kb-key">g</span><span class="kb-key">h</span><span class="kb-key">j</span><span class="kb-key">k</span><span class="kb-key">l</span>
-          </div>
-          <div class="kb-row">
-            <span class="kb-key fn">⇧</span><span class="kb-key">z</span><span class="kb-key">x</span><span class="kb-key">c</span><span class="kb-key">v</span><span class="kb-key">b</span><span class="kb-key">n</span><span class="kb-key">m</span><span class="kb-key fn">⌫</span>
-          </div>
-          <div class="kb-row">
-            <span class="kb-key fn">123</span><span class="kb-key space">space</span><span class="kb-key search">search</span>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;" class="drift-up">
+            <img src="assets/tool-davinci.png" alt="DaVinci Resolve" class="tool-chip" data-pop="Color Grade 🎬" style="width:48px;height:48px;border-radius:13px;filter:drop-shadow(0 10px 16px rgba(0,0,0,0.14));" />
+            <img src="assets/tool-figma.png" alt="Figma" class="tool-chip" data-pop="UI & Ads ✨" style="width:46px;height:46px;border-radius:12px;filter:drop-shadow(0 10px 16px rgba(0,0,0,0.14));" />
+            <img src="assets/tool-capcut.png" alt="CapCut" class="tool-chip" data-pop="Reels Cut ⚡" style="width:46px;height:46px;border-radius:12px;filter:drop-shadow(0 10px 16px rgba(0,0,0,0.14));" />
+            <span class="tool-chip" data-pop="Post Layouts 🎨" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#00c4cc,#7d2ae8);color:#fff;font-family:var(--font-shrikhand);font-size:11px;box-shadow:0 10px 16px rgba(0,0,0,0.14);">Canva</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         SECTION 3: OS DESKTOP COLLAGE & TOOLKIT (→ L→R, Ref 3)
+         LVL 3: OS DESKTOP COLLAGE & TOOLKIT (→ L→R, Ref 3 Minimalist)
          ============================================================ -->
     <section id="desktop">
-      <div class="mode-caption">CREATIVE MODE ACTIVATED &nbsp;·&nbsp; SCROLLING LEFT → RIGHT</div>
+      <div class="mode-caption">LVL 3 · CREATIVE LAB &nbsp;·&nbsp; GLIDING LEFT → RIGHT</div>
 
       <div class="desktop-track" id="desktopTrack">
         <!-- Spread B (enters from left!) — All 5 Services & 10 Resume Skills -->
@@ -1416,71 +1390,68 @@
             </div>
 
             <div class="cap-row">
-              <span class="cap-chip">Video Editing</span>
-              <span class="cap-chip">Post Designing</span>
-              <span class="cap-chip">Content Creation</span>
-              <span class="cap-chip">Social Media Management</span>
-              <span class="cap-chip">Ad Creatives</span>
+              <span class="cap-chip interactive-chip" data-pop="+Service!">Video Editing</span>
+              <span class="cap-chip interactive-chip" data-pop="+Service!">Post Designing</span>
+              <span class="cap-chip interactive-chip" data-pop="+Service!">Content Creation</span>
+              <span class="cap-chip interactive-chip" data-pop="+Service!">Social Media Management</span>
+              <span class="cap-chip interactive-chip" data-pop="+Service!">Ad Creatives</span>
             </div>
 
             <div class="skills-cloud">
-              <span class="skill-item"><span class="skill-dot" style="background:#ec1875"></span>Video Editing (Reels &amp; Short-Form)</span>
-              <span class="skill-item"><span class="skill-dot" style="background:#1686ff"></span>Figma (UI Design &amp; Creatives)</span>
-              <span class="skill-item"><span class="skill-dot" style="background:#141418"></span>Photography &amp; Aesthetic Composition</span>
-              <span class="skill-item"><span class="skill-dot" style="background:#00c4cc"></span>Canva (Graphics &amp; Social Media)</span>
-              <span class="skill-item"><span class="skill-dot" style="background:#6544f2"></span>Content Creation (Instagram, Shorts)</span>
-              <span class="skill-item"><span class="skill-dot" style="background:#1d9e58"></span>Social Media Management</span>
-              <span class="skill-item"><span class="skill-dot" style="background:#ec1875"></span>Creative Copywriting &amp; Captions</span>
-              <span class="skill-item"><span class="skill-dot" style="background:#1d9e58"></span>Microsoft Excel &amp; Data Entry</span>
-              <span class="skill-item"><span class="skill-dot" style="background:#1686ff"></span>Communication &amp; Team Coordination</span>
-              <span class="skill-item"><span class="skill-dot" style="background:#ff9f0a"></span>Problem Solving</span>
+              <span class="skill-item interactive-chip" data-pop="★ Skill!"><span class="skill-dot" style="background:#ec1875"></span>Video Editing (Reels &amp; Short-Form)</span>
+              <span class="skill-item interactive-chip" data-pop="★ Skill!"><span class="skill-dot" style="background:#1686ff"></span>Figma (UI Design &amp; Creatives)</span>
+              <span class="skill-item interactive-chip" data-pop="★ Skill!"><span class="skill-dot" style="background:#141418"></span>Photography &amp; Aesthetic Composition</span>
+              <span class="skill-item interactive-chip" data-pop="★ Skill!"><span class="skill-dot" style="background:#00c4cc"></span>Canva (Graphics &amp; Social Media)</span>
+              <span class="skill-item interactive-chip" data-pop="★ Skill!"><span class="skill-dot" style="background:#6544f2"></span>Content Creation (Instagram, Shorts)</span>
+              <span class="skill-item interactive-chip" data-pop="★ Skill!"><span class="skill-dot" style="background:#1d9e58"></span>Social Media Management</span>
+              <span class="skill-item interactive-chip" data-pop="★ Skill!"><span class="skill-dot" style="background:#ec1875"></span>Creative Copywriting &amp; Captions</span>
+              <span class="skill-item interactive-chip" data-pop="★ Skill!"><span class="skill-dot" style="background:#1d9e58"></span>Microsoft Excel &amp; Data Entry</span>
+              <span class="skill-item interactive-chip" data-pop="★ Skill!"><span class="skill-dot" style="background:#1686ff"></span>Communication &amp; Team Coordination</span>
+              <span class="skill-item interactive-chip" data-pop="★ Skill!"><span class="skill-dot" style="background:#ff9f0a"></span>Problem Solving</span>
             </div>
           </div>
         </div>
 
-        <!-- Spread A (visible first!) — Exact Ref 3 Desktop Collage -->
+        <!-- Spread A (visible first!) — Minimalist Ref 3 Studio Desk -->
         <div class="desktop-panel">
+          <button type="button" class="quest-star star-float anim-float" data-star="3" style="top:16%;right:9%;" aria-label="Collect Level 3 Star">
+            <svg viewBox="0 0 40 40" width="38" height="38"><path d="M20 3l4.9 10 11 1.6-8 7.8 1.9 11-9.8-5.2-9.8 5.2 1.9-11-8-7.8 11-1.6z" fill="#ffcf33" stroke="#141418" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          </button>
+
           <div class="os-spread">
-            <!-- Left floating mini browser windows (Ref 3 Behance/Pinterest boards!) -->
             <div class="os-left-wins">
-              <div class="mini-window" style="transform:rotate(-5deg);">
+              <div class="mini-window">
                 <div class="mini-win-dots"><span></span><span></span><span></span></div>
                 <div class="mini-win-grid">
                   <img src="assets/ad-layla.png" alt="Layla preview" decoding="async" />
-                  <img src="assets/raw_saffron.jpg" alt="Saffron Veil preview" decoding="async" />
-                  <img src="assets/ad-black-riva.png" alt="Black Riva preview" decoding="async" />
-                </div>
-                <span class="mini-win-label">Ad Campaigns</span>
-              </div>
-
-              <div class="mini-window" style="transform:rotate(4deg);">
-                <div class="mini-win-dots"><span></span><span></span><span></span></div>
-                <div class="mini-win-grid">
                   <img src="assets/ed-woman.png" alt="Woman cover preview" decoding="async" />
-                  <img src="assets/ed-madhubani.png" alt="Madhubani preview" decoding="async" />
-                  <img src="assets/raw_kashi.jpg" alt="Kashi preview" decoding="async" />
+                  <img src="assets/raw_saffron.jpg" alt="Saffron Veil preview" decoding="async" />
                 </div>
-                <span class="mini-win-label">Editorial Boards</span>
+                <span class="mini-win-label">Selected Boards</span>
               </div>
             </div>
 
-            <!-- Center cutout + floating design toolbar + macOS dock (Ref 3!) -->
             <div class="os-subject">
               <img src="assets/karan-hero.png" alt="Karan Kumar creative mode" class="cutout" decoding="async" />
               <div class="os-dock-bar">
-                <div class="design-toolbar" aria-hidden="true">
-                  <span>↖</span><span>#</span><span>□</span><span>✒</span><span class="active-t">T</span><span>💬</span><span>&lt;/&gt;</span>
+                <div class="design-toolbar" id="designToolbar" aria-label="Studio tools">
+                  <button type="button" class="tb-btn" data-pop="Move Tool">↖</button>
+                  <button type="button" class="tb-btn" data-pop="Frame Grid">#</button>
+                  <button type="button" class="tb-btn" data-pop="Canvas Box">□</button>
+                  <button type="button" class="tb-btn" data-pop="Vector Pen">✒</button>
+                  <button type="button" class="tb-btn is-on" data-pop="Type Tool!">T</button>
+                  <button type="button" class="tb-btn" data-pop="Comment">💬</button>
+                  <button type="button" class="tb-btn" data-pop="Code Ready">&lt;/&gt;</button>
                 </div>
                 <div class="macos-dock" style="margin-top:12px;">
-                  <span class="dock-icon" title="Canva"><span style="width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#00c4cc,#7d2ae8);color:#fff;font-family:var(--font-shrikhand);font-size:10px;display:flex;align-items:center;justify-content:center;">Canva</span></span>
-                  <span class="dock-icon" title="Figma"><img src="assets/tool-figma.png" alt="Figma" /></span>
-                  <span class="dock-icon" title="CapCut"><img src="assets/tool-capcut.png" alt="CapCut" /></span>
-                  <span class="dock-icon" title="DaVinci Resolve"><img src="assets/tool-davinci.png" alt="DaVinci" /></span>
+                  <button type="button" class="dock-icon" data-pop="Canva 🎨" title="Canva"><span style="width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#00c4cc,#7d2ae8);color:#fff;font-family:var(--font-shrikhand);font-size:10px;display:flex;align-items:center;justify-content:center;">Canva</span></button>
+                  <button type="button" class="dock-icon" data-pop="Figma ✨" title="Figma"><img src="assets/tool-figma.png" alt="Figma" /></button>
+                  <button type="button" class="dock-icon" data-pop="CapCut ⚡" title="CapCut"><img src="assets/tool-capcut.png" alt="CapCut" /></button>
+                  <button type="button" class="dock-icon" data-pop="DaVinci 🎬" title="DaVinci Resolve"><img src="assets/tool-davinci.png" alt="DaVinci" /></button>
                 </div>
               </div>
             </div>
 
-            <!-- Right Focus notification + glowing app stack with badge 100 (Ref 3!) -->
             <div class="os-right-widgets">
               <div class="focus-widget">
                 <div style="font-size:11px;color:#9ba3b4;display:flex;justify-content:space-between;">
@@ -1490,30 +1461,6 @@
                 <div class="focus-row"><span>Internships</span><span>Open ✓</span></div>
                 <div class="focus-row"><span>Phone</span><span>+91 6280186396</span></div>
               </div>
-
-              <div class="app-stack">
-                <div class="app-tile" style="transform:rotate(-8deg);">
-                  <span class="notif-badge">100</span>
-                  <span style="font-family:var(--font-serif);font-size:28px;font-weight:700;line-height:1;">N</span>
-                  <span>Notes</span>
-                </div>
-                <div class="app-tile" style="background:linear-gradient(135deg,#f09433 0%,#dc2743 52%,#bc1888 100%);color:#fff;transform:rotate(6deg);">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="5" />
-                    <path d="M3 8.5h18M8.5 3l3 5.5M14.5 3l3 5.5" />
-                    <polygon points="10.5,12 15.5,14.8 10.5,17.5" fill="currentColor" stroke="none" />
-                  </svg>
-                  <span>Reels</span>
-                </div>
-                <div class="app-tile" style="background:#1d9e58;color:#fff;transform:rotate(-4deg);">
-                  <span style="font-family:var(--font-ad);font-size:24px;font-weight:700;">X</span>
-                  <span>Excel</span>
-                </div>
-                <div class="app-tile" style="background:#141418;color:#fff066;transform:rotate(7deg);">
-                  <span style="font-family:var(--font-ad);font-size:16px;font-weight:700;">TALLY</span>
-                  <span>GST</span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -1521,20 +1468,24 @@
     </section>
 
     <!-- ============================================================
-         SECTION 4: EXPERIENCE & EDUCATION — DARK UPWARD CLIMB (↑)
+         LVL 4: EXPERIENCE & EDUCATION — DARK UPWARD CLIMB (↑)
          ============================================================ -->
     <section id="journey">
       <div class="journey-cue">
-        <span>↑ climbing upwards</span>
+        <span>↑ LVL 4 · climbing upwards</span>
         <span>2023 → Ongoing</span>
       </div>
       <div class="journey-spine" aria-hidden="true"></div>
+
+      <button type="button" class="quest-star star-float anim-float-slow" data-star="4" style="bottom:24px;right:24px;" aria-label="Collect Level 4 Star">
+        <svg viewBox="0 0 40 40" width="38" height="38"><path d="M20 3l4.9 10 11 1.6-8 7.8 1.9 11-9.8-5.2-9.8 5.2 1.9-11-8-7.8 11-1.6z" fill="#ffcf33" stroke="#141418" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      </button>
 
       <div class="journey-shaft" id="journeyShaft">
         <!-- Penthouse at top so climbing UP from bottom ends here -->
         <article class="milestone">
           <div class="ms-copy">
-            <div class="ms-period"><span class="ms-dot"></span>Ongoing</div>
+            <div class="ms-period"><span class="ms-dot"></span>STAGE 04 · Ongoing</div>
             <h3 class="ms-title">Content Creator &amp; Visual Designer</h3>
             <p class="ms-org">Independent / Freelance</p>
             <ul class="ms-bullets">
@@ -1554,7 +1505,7 @@
 
         <article class="milestone">
           <div class="ms-copy">
-            <div class="ms-period"><span class="ms-dot"></span>2023 – 2026</div>
+            <div class="ms-period"><span class="ms-dot"></span>STAGE 03 · 2023 – 2026</div>
             <h3 class="ms-title">Social Media Co-Head</h3>
             <p class="ms-org">College Department, GNDU</p>
             <ul class="ms-bullets">
@@ -1573,7 +1524,7 @@
 
         <article class="milestone">
           <div class="ms-copy">
-            <div class="ms-period"><span class="ms-dot"></span>Internship</div>
+            <div class="ms-period"><span class="ms-dot"></span>STAGE 02 · Internship</div>
             <h3 class="ms-title">CA Intern</h3>
             <p class="ms-org">CA Sunil Suri &amp; Associates</p>
             <ul class="ms-bullets">
@@ -1593,7 +1544,7 @@
 
         <article class="milestone">
           <div class="ms-copy">
-            <div class="ms-period"><span class="ms-dot"></span>2023 – 2026</div>
+            <div class="ms-period"><span class="ms-dot"></span>STAGE 01 · 2023 – 2026</div>
             <h3 class="ms-title">Bachelor of Commerce (B.Com)</h3>
             <p class="ms-org">Guru Nanak Dev University (GNDU), Amritsar</p>
             <ul class="ms-bullets">
@@ -1806,6 +1757,10 @@
         </div>
       </div>
 
+      <button type="button" class="quest-star star-float anim-float" data-star="5" style="top:16%;right:7%;" aria-label="Collect Level 5 Star">
+        <svg viewBox="0 0 40 40" width="38" height="38"><path d="M20 3l4.9 10 11 1.6-8 7.8 1.9 11-9.8-5.2-9.8 5.2 1.9-11-8-7.8 11-1.6z" fill="#ffcf33" stroke="#141418" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      </button>
+
       <div class="works-progress-bar">
         <div class="wp-track"><div class="wp-fill" id="wpFill"></div></div>
         <span class="wp-label" id="wpLabel">KEEP SCROLLING →</span>
@@ -1813,12 +1768,16 @@
     </section>
 
     <!-- ============================================================
-         SECTION 6: CONTACT FINALE — OS COLLAGE CLOSING (↓)
+         LVL 6: CONTACT BOSS FINALE — MINIMALIST CLOSING (↓)
          ============================================================ -->
     <section id="contact">
       <div class="contact-inner">
+        <button type="button" class="quest-star anim-float-slow" data-star="6" style="margin-bottom:8px;" aria-label="Collect Final Level 6 Star">
+          <svg viewBox="0 0 40 40" width="40" height="40"><path d="M20 3l4.9 10 11 1.6-8 7.8 1.9 11-9.8-5.2-9.8 5.2 1.9-11-8-7.8 11-1.6z" fill="#ffcf33" stroke="#141418" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        </button>
+
         <div style="display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:8px;">
-          <span class="tape-pink">THANKS FOR SCROLLING</span>
+          <span class="tape-pink" id="questBadge">★ 0/6 EXPLORED</span>
           <div class="sticky-note" style="transform:rotate(7deg);padding:10px 14px;">
             <span style="font-size:14px;font-weight:700;">OPEN ’26</span>
           </div>
@@ -1836,7 +1795,8 @@
         </div>
 
         <div class="macos-dock" style="flex-wrap:wrap;justify-content:center;">
-          <button type="button" class="dock-text-btn yellow" data-copy="+91 6280186396" data-label="Phone copied!">
+          <button type="button" class="dock-text-btn yellow" id="celebrateBtn">✨ Celebrate</button>
+          <button type="button" class="dock-text-btn dark" data-copy="+91 6280186396" data-label="Phone copied!">
             📞 +91 6280186396
           </button>
           <button type="button" class="dock-text-btn dark" data-copy="gmax5551@gmail.com" data-label="Email copied!">
@@ -1852,6 +1812,7 @@
   </main>
 
   <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+  <div class="level-toast" id="levelToast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
@@ -1894,25 +1855,95 @@
         requestAnimationFrame(step);
       }
 
-      // 2. Retro CRT Static Noise Canvas (Ref 1 middle TV)
+      // 2. Interactive CRT Tuner Canvas (Ref 1 center TV)
+      let crtMode = 0;
+      const crtModes = ['CH 01 · STATIC', 'CH 02 · COLOR BARS', 'CH 03 · REC ● 2026', 'CH 04 · CREATIVE MODE'];
       const tv = document.getElementById('crtStatic');
-      if (tv && !reduced) {
+      const crtTag = document.getElementById('crtChTag');
+      const crtTuner = document.getElementById('crtTuner');
+      if (tv) {
         const ctx = tv.getContext('2d');
-        function drawNoise() {
-          if (document.body.classList.contains('motion-paused')) return;
-          const img = ctx.createImageData(tv.width, tv.height);
-          const d = img.data;
-          for (let i = 0; i < d.length; i += 4) {
-            const v = Math.random() * 210;
-            d[i] = v; d[i + 1] = v; d[i + 2] = v + 10; d[i + 3] = 255;
+        function drawTV() {
+          if (crtMode === 0) {
+            if (!reduced && document.body.classList.contains('motion-paused') && tv.dataset.drawn) return;
+            const img = ctx.createImageData(tv.width, tv.height);
+            const d = img.data;
+            for (let i = 0; i < d.length; i += 4) {
+              const v = Math.random() * 210;
+              d[i] = v; d[i + 1] = v; d[i + 2] = v + 10; d[i + 3] = 255;
+            }
+            ctx.putImageData(img, 0, 0);
+            tv.dataset.drawn = '1';
+          } else if (crtMode === 1) {
+            const cols = ['#fff066', '#3ba4ff', '#ec1875', '#36e275', '#6544f2', '#ffffff'];
+            const w = tv.width / cols.length;
+            cols.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(i * w, 0, w + 1, tv.height); });
+          } else if (crtMode === 2) {
+            ctx.fillStyle = '#141418'; ctx.fillRect(0, 0, tv.width, tv.height);
+            ctx.fillStyle = '#ff3b30'; ctx.beginPath(); ctx.arc(38, 42, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 20px sans-serif';
+            ctx.fillText('REC  2026', 56, 49);
+            ctx.fillStyle = '#e8b88a'; ctx.font = 'bold 14px sans-serif';
+            ctx.fillText('REELS + PHOTO + DESIGN', 24, 118);
+          } else {
+            ctx.fillStyle = '#ec1875'; ctx.fillRect(0, 0, tv.width, tv.height);
+            ctx.fillStyle = '#fff066'; ctx.font = 'bold 22px sans-serif';
+            ctx.fillText('KARAN KUMAR', 36, 84);
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif';
+            ctx.fillText('AMRITSAR · SCROLL QUEST', 34, 112);
           }
-          ctx.putImageData(img, 0, 0);
         }
-        drawNoise();
-        setInterval(drawNoise, 110);
+        drawTV();
+        if (!reduced) setInterval(() => { if (crtMode === 0) drawTV(); }, 110);
+        if (crtTuner) {
+          crtTuner.addEventListener('click', (e) => {
+            crtMode = (crtMode + 1) % crtModes.length;
+            if (crtTag) crtTag.textContent = crtModes[crtMode];
+            drawTV();
+            crtTuner.classList.remove('is-booped'); void crtTuner.offsetWidth; crtTuner.classList.add('is-booped');
+            playTone(520 + crtMode * 110, 0.08, 'triangle', true);
+            spawnSpark(e.clientX, e.clientY, crtModes[crtMode], 6);
+          });
+        }
       }
 
-      // 3. Calm / Pause ambient motion toggle (WCAG 2.2.2)
+      // 3. Calm motion & Web Audio Synth Game SFX toggle
+      let sfxOn = true;
+      let audioCtx = null;
+      const sfxBtn = document.getElementById('sfxBtn');
+      const sfxIcon = document.getElementById('sfxIcon');
+      function playTone(freq, dur, type, fromGesture) {
+        if (!sfxOn) return;
+        try {
+          if (!audioCtx) {
+            if (!fromGesture) return;
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === 'suspended') {
+            if (fromGesture) audioCtx.resume();
+            else return;
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.14));
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + (dur || 0.14));
+        } catch {}
+      }
+      function playFanfare(fromGesture) {
+        [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.16, 'triangle', fromGesture), i * 85));
+      }
+      if (sfxBtn) {
+        sfxBtn.addEventListener('click', () => {
+          sfxOn = !sfxOn;
+          sfxIcon.textContent = sfxOn ? '🔊' : '🔇';
+          if (sfxOn) playTone(660, 0.12, 'triangle', true);
+        });
+      }
+
       const calmBtn = document.getElementById('calmBtn');
       const calmIcon = document.getElementById('calmIcon');
       const calmText = document.getElementById('calmText');
@@ -1922,13 +1953,162 @@
         calmText.textContent = paused ? 'Play' : 'Calm';
       });
 
-      // 4. Copy to clipboard toast
+      // 4. Minimalist Game Sparks, Level Toast & Collectibles
+      const lvlToast = document.getElementById('levelToast');
+      let lvlTimer;
+      function showLevelToast(msg) {
+        if (!lvlToast) return;
+        lvlToast.textContent = msg;
+        lvlToast.classList.add('show');
+        clearTimeout(lvlTimer);
+        lvlTimer = setTimeout(() => lvlToast.classList.remove('show'), 1800);
+      }
+
+      const sparkColors = ['#ec1875', '#ffcf33', '#1686ff', '#e8b88a', '#36e275'];
+      function spawnSpark(x, y, label, count) {
+        if (reduced) return;
+        if (label) {
+          const pop = document.createElement('span');
+          pop.className = 'spark-pop';
+          pop.textContent = label;
+          pop.style.left = x + 'px'; pop.style.top = y + 'px';
+          document.body.appendChild(pop);
+          setTimeout(() => pop.remove(), 760);
+        }
+        const n = count || 8;
+        for (let i = 0; i < n; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'spark-dot';
+          const ang = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+          const dist = 34 + Math.random() * 52;
+          dot.style.left = x + 'px'; dot.style.top = y + 'px';
+          dot.style.background = sparkColors[i % sparkColors.length];
+          dot.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+          dot.style.setProperty('--dy', Math.sin(ang) * dist - 14 + 'px');
+          document.body.appendChild(dot);
+          setTimeout(() => dot.remove(), 720);
+        }
+      }
+
+      const collectedStars = new Set();
+      const starCountEl = document.getElementById('starCount');
+      const scorePill = document.getElementById('scorePill');
+      const questBadge = document.getElementById('questBadge');
+      function collectStar(num, cx, cy, silentToast, fromGesture) {
+        if (collectedStars.has(num)) return;
+        collectedStars.add(num);
+        const starBtn = document.querySelector('.quest-star[data-star="' + num + '"]');
+        let rx = cx, ry = cy;
+        if (starBtn) {
+          const r = starBtn.getBoundingClientRect();
+          if (rx == null) rx = r.left + r.width / 2;
+          if (ry == null) ry = r.top + r.height / 2;
+          starBtn.classList.add('is-collected');
+        }
+        const n = collectedStars.size;
+        if (starCountEl) starCountEl.textContent = String(n);
+        if (questBadge) {
+          questBadge.textContent = n === 6 ? '🏆 6/6 QUEST COMPLETE!' : '★ ' + n + '/6 EXPLORED';
+        }
+        if (rx != null && ry != null && rx > 0 && rx < window.innerWidth && ry > 0 && ry < window.innerHeight) {
+          spawnSpark(rx, ry, '★ +1', n === 6 ? 18 : 9);
+        }
+        if (n === 6) {
+          if (scorePill) scorePill.classList.add('is-complete');
+          playFanfare(fromGesture);
+          showLevelToast('🏆 PORTFOLIO QUEST COMPLETE · 6/6 STARS!');
+        } else {
+          playTone(540 + num * 75, 0.14, 'triangle', fromGesture);
+          if (!silentToast) showLevelToast('★ LVL ' + num + ' UNLOCKED (' + n + '/6)');
+        }
+      }
+
+      document.querySelectorAll('.quest-star').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          collectStar(Number(btn.dataset.star), e.clientX, e.clientY, false, true);
+        });
+      });
+
+      const spiderBtn = document.getElementById('spiderBoop');
+      if (spiderBtn) {
+        spiderBtn.addEventListener('click', (e) => {
+          spiderBtn.classList.remove('is-booped'); void spiderBtn.offsetWidth; spiderBtn.classList.add('is-booped');
+          playTone(760, 0.09, 'sine', true);
+          spawnSpark(e.clientX, e.clientY, 'boop!', 6);
+        });
+      }
+
+      const portraitCard = document.getElementById('portraitCard');
+      if (portraitCard) {
+        portraitCard.addEventListener('click', (e) => {
+          portraitCard.classList.remove('is-booped'); void portraitCard.offsetWidth; portraitCard.classList.add('is-booped');
+          playTone(620, 0.1, 'triangle', true);
+          spawnSpark(e.clientX, e.clientY, 'Studio Cut!', 7);
+        });
+      }
+
+      document.querySelectorAll('[data-pop]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          el.classList.remove('is-booped'); void el.offsetWidth; el.classList.add('is-booped');
+          playTone(680, 0.08, 'triangle', true);
+          spawnSpark(e.clientX, e.clientY, el.dataset.pop, 5);
+        });
+      });
+
+      const tbBtns = document.querySelectorAll('#designToolbar .tb-btn');
+      tbBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tbBtns.forEach((b) => b.classList.remove('is-on'));
+          btn.classList.add('is-on');
+        });
+      });
+
+      document.querySelectorAll('.work-item').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          card.classList.remove('is-booped'); void card.offsetWidth; card.classList.add('is-booped');
+          playTone(820, 0.08, 'sine', true);
+          spawnSpark(e.clientX, e.clientY, '✨ Nice!', 6);
+        });
+      });
+
+      const celebrateBtn = document.getElementById('celebrateBtn');
+      if (celebrateBtn) {
+        celebrateBtn.addEventListener('click', (e) => {
+          [1, 2, 3, 4, 5, 6].forEach((n) => collectStar(n, e.clientX, e.clientY, true, true));
+          playFanfare(true);
+          spawnSpark(e.clientX, e.clientY, '🏆 GG!', 22);
+          showLevelToast('🏆 PORTFOLIO EXPLORED · SAY HI BELOW!');
+        });
+      }
+
+      if (scorePill) {
+        scorePill.addEventListener('click', () => {
+          const nextNum = [1, 2, 3, 4, 5, 6].find((n) => !collectedStars.has(n));
+          if (!nextNum) {
+            const c = document.getElementById('contact');
+            if (lenis && c) lenis.scrollTo(c, { duration: 0.9 });
+            else if (c) c.scrollIntoView({ behavior: 'smooth' });
+            return;
+          }
+          const chId = chapters[nextNum - 1].id;
+          const el = document.getElementById(chId);
+          const node = (el && el.closest('.pin-spacer')) || el;
+          if (node) {
+            if (lenis) lenis.scrollTo(node, { duration: 0.95 });
+            else node.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      }
+
+      // 5. Copy to clipboard toast
       const toast = document.getElementById('copyToast');
       let toastTimer;
       document.querySelectorAll('[data-copy]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
+        btn.addEventListener('click', async (e) => {
           try {
             await navigator.clipboard.writeText(btn.dataset.copy);
+            playTone(740, 0.1, 'triangle', true);
+            spawnSpark(e.clientX, e.clientY, 'Copied!', 6);
             toast.textContent = btn.dataset.label || 'Copied!';
             toast.classList.add('show');
             clearTimeout(toastTimer);
@@ -1937,14 +2117,14 @@
         });
       });
 
-      // 5. Scroll choreography + navigation once deferred libs load
+      // 6. Scroll choreography + navigation once deferred libs load
       const chapters = [
-        { id: 'hero', label: '↓ Creative' },
-        { id: 'about', label: '↘ About' },
-        { id: 'desktop', label: '→ Desktop' },
-        { id: 'journey', label: '↑ Timeline' },
-        { id: 'works', label: '← Works' },
-        { id: 'contact', label: '↓ Contact' },
+        { id: 'hero', label: 'LVL 1 ↓ Cover', star: 1 },
+        { id: 'about', label: 'LVL 2 ↘ Profile', star: 2 },
+        { id: 'desktop', label: 'LVL 3 → Lab', star: 3 },
+        { id: 'journey', label: 'LVL 4 ↑ Climb', star: 4 },
+        { id: 'works', label: 'LVL 5 ← Works', star: 5 },
+        { id: 'contact', label: 'LVL 6 ↓ Finish', star: 6 },
       ];
       const dirBadge = document.getElementById('dirBadge');
       const topProg = document.getElementById('topProgress');
@@ -1962,7 +2142,10 @@
           if (r.top <= probe && r.bottom >= probe) {
             dirBadge.textContent = ch.label;
             navBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.go === ch.id));
+            if (ch.star > 1 || window.scrollY > 40) collectStar(ch.star, null, null, false);
             break;
+          } else if (r.bottom < probe) {
+            collectStar(ch.star, null, null, true);
           }
         }
       }
@@ -1996,7 +2179,7 @@
 
         const mm = gsap.matchMedia();
         const clearInlineTransforms = () => {
-          gsap.set(['#desktopTrack', '#journeyShaft', '#worksTrack', '#iosKeyboard', '.drift-left', '.drift-right', '.drift-diag'], {
+          gsap.set(['#desktopTrack', '#journeyShaft', '#worksTrack', '.drift-left', '.drift-right', '.drift-diag'], {
             clearProps: 'transform,opacity'
           });
         };
@@ -2017,10 +2200,6 @@
           gsap.from('.drift-diag', {
             x: -driftX * 0.7, y: 30, rotation: -5, opacity: 0.35, ease: 'none',
             scrollTrigger: { trigger: '#about', start: 'top 78%', end: 'center 52%', scrub: scrubAmt }
-          });
-          gsap.to('#iosKeyboard', {
-            rotateX: 12, y: -8, ease: 'none',
-            scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: scrubAmt }
           });
 
           // OS Desktop L -> R glide (works on BOTH phone and desktop!)
